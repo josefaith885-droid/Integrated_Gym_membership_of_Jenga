@@ -2,6 +2,8 @@ from django.shortcuts import render,redirect
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate,login,logout
+
+from Authapp.models import MembershipPlan
 def  my_function():
     from Authapp.models import contact,Enrollment,Trainer,MembershipPlan
 
@@ -21,7 +23,9 @@ def Enrollment(request):
     return render(request,"Enrollment.html")
 
 def enroll(request):
-    return render(request,"enroll.html")
+    Membership=MembershipPlan.objects.all()
+    context={'Membership':Membership}
+    return render(request,"enroll.html",context)
 
 
 def signup(request):
